@@ -1,0 +1,61 @@
+body {
+    margin: 0;
+    
+}
+
+.container {
+    background-color: #e5f3f3;
+    width: 100vw;
+    height: 15vh;
+    text-align: left;
+    display: flex;
+    
+}
+
+.container2 {
+    background-color: #c7dfdf;
+    width: 50vw;
+    height: 55vh;
+    font-size: larger;
+    text-align: left;
+    box-shadow: 3px 3px 15px;
+    margin-left: 25%;
+    margin-right: 25%;
+    border-radius: 20px;
+    padding-left: 20px;
+    padding-top: 5px;
+}
+.cal{
+    margin-left: 45%;
+}
+
+@media screen and (max-width: 950px) {
+    
+    .container2 {
+        width: 85%;
+        margin: 13%;
+        height: 55%;
+        
+    }
+    .cal {
+        margin-left: 50%;
+    }
+    .container {
+        width: 100%;
+    }
+}
+
+
+
+.logo {
+    margin: 0;
+    height: 15vh;
+    margin-right: 0px;
+}
+
+h1 {
+    margin: 0;
+    margin-top: 4vh;
+    font-size: 50px;
+    
+}

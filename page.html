@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SustentCar</title>
+    <link rel="stylesheet" href="page.css">
+    
+<body>
+    <div class="container"> 
+         <a href="#" class="logo">
+        <img src="img/logo.jpeg" alt="STC" class="logo" /></a>
+        <h1>SUSTENTCAR</h1>
+    </div>
+    <h2></h2>
+    <div class="container2">
+        <h2>Calculadora de CO2</h2>
+        <!--TIPO DE AUTOMOVEL-->
+            <div class="form-group">
+                <label for="Automovel">Qual modelo do seu caminhão DAF?</label>
+                <select id="Automovel">
+                    <option value=tipo0>Selecione</option>
+                    <option value=DAFCF310> Daf CF 310</option>
+                    <option value=DAFCF400> Daf CF 400</option>
+                    <option value=DAFXF530> Daf XF 530</option>
+                    <option value=DAFXF460> Daf XF 460</option>
+                    <option value=DAFXF480> Daf XF 480</option>        
+                </select>
+                    <br>
+                    <br>
+                    <!--Quilometragem-->
+                    <div class="form-group">
+                        <label for="km">Quantos quilômetros aproximadamente você já rodou com ele?
+                        <input type="number" id="km" placeholder="Insira a quilometragem"> km</label>
+                    </div>
+                    <br>
+                    
+                    <!--combustivel-->
+                    <div class="form-group">
+                        <label for="combustivel">Qual combustível você utiliza?</label>
+                        <select id="combustivel">
+                            <option value="">Selecione</option>
+                            <option value="dieselS500">Diesel S500</option>
+                            <option value="dieselS10">Diesel S10</option>
+                            <option value="diesel">Diesel Comum</option>
+                        </select>
+                    </div>
+                    <br>
+                    <!--arla32-->
+                    <div class="form-group">
+                        <label>Utiliza Arla 32?</label>
+                        <label><input type="radio" name="arlaOption" value="sim" onclick="toggleArlaInput(true)"> Sim</label>
+                        <label><input type="radio" name="arlaOption" value="nao" onclick="toggleArlaInput(false)"> Não</label>
+                    </div>
+                    <!--L de arla-->
+                    <div class="form-group" id="arlaInputGroup" style="display: none;">
+                        <label for="arla32">Quantos litros de Arla 32 foram utilizados?</label>
+                        <input type="number" id="arla32" placeholder="Insira a quantidade de Arla 32">
+                    </div>
+                    <br>
+                    
+                    <!--botao calcular-->
+                    <div class="cal">
+                    <button onclick="calcularCO2()">Calcular</button>
+                    </div>
+                    <p id="resultado"></p>
+                    <br>
+                    
+                    <script>
+                        // Função para mostrar ou esconder a entrada do Arla 32
+    function toggleArlaInput(isVisible) {
+        const arlaInputGroup = document.getElementById("arlaInputGroup");
+        arlaInputGroup.style.display = isVisible ? "block" : "none";
+        document.getElementById("arla32").value = ""; // Limpa o valor se "Não" for selecionado
+    }
+
+    function calcularCO2() {
+        // Entrada de dados
+        var carro = document.getElementById("Automovel").value;
+        var km = parseFloat(document.getElementById("km").value);
+        var combustivel = document.getElementById("combustivel").value;
+        var utilizaArla = document.querySelector('input[name="arlaOption"]:checked').value;
+        var litrosArla = utilizaArla === "sim" ? parseFloat(document.getElementById("arla32").value) : 0;
+
+        // Verificar se os valores inseridos são válidos
+        if (!carro || isNaN(km) || km <= 0 || !combustivel || (utilizaArla === "sim" && (isNaN(litrosArla) || litrosArla < 0))) {
+            document.getElementById("resultado").innerText = "Por favor, insira valores válidos em todos os campos.";
+            return;
+        }
+
+        // Fatores de emissão de CO2
+        var fatorCO2 = 0;
+        var fatorArla = 0.05; // Redução aproximada de CO₂ em kg por litro de Arla
+
+        switch (combustivel) {
+            case 'dieselS500':
+                fatorCO2 = 2.68; // kg CO2 por litro para Diesel S500
+                break;
+            case 'dieselS10':
+                fatorCO2 = 2.64; // kg CO2 por litro para Diesel S10
+                break;
+            case 'diesel':
+                fatorCO2 = 2.7; // kg CO2 por litro para Diesel comum
+                break;
+            default:
+                fatorCO2 = 0;
+        }
+
+        // Cálculo do CO2 total emitido com base na quilometragem e combustível
+        var co2Emitido = fatorCO2 * (km / 1000); // kg CO2
+
+        // Cálculo do CO2 final, considerando ou não o Arla
+        var co2Final;
+        if (utilizaArla === "sim") {
+            var reducaoCO2 = litrosArla * fatorArla;
+            co2Final = co2Emitido - reducaoCO2;
+        } else {
+            co2Final = co2Emitido; // Se não utiliza Arla, apenas CO2 emitido
+        }
+
+        // Exibir o resultado
+        document.getElementById("resultado").innerHTML = `
+            <p>Você já despejou aproximadamente <strong>${co2Final.toFixed(2)}</strong> kg de CO₂ no meio ambiente com seu ${carro}, ${utilizaArla === "sim" ? "levando em conta o uso do Arla 32" : "sem o uso do Arla 32"}.</p>
+        `;
+    }
+</script>
+</body>
+</html>
